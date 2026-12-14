@@ -14,17 +14,20 @@ import {
 import { useCreateStack } from '@/hooks/stacksHooks/useCreateStack'
 import { useUpdateStack } from '@/hooks/stacksHooks/useUpdateStack'
 import { $level } from '@/stores/LevelStore'
+import { $user } from '@/stores/userStore'
 const CreateStackForm: FC = ({}) => {
   const [
     setIsOpen,
     action,
     stack,
     removeOldStack,
+    user,
   ] = useUnit([
     changeState,
     $formAction,
     $oldStack,
     clearState,
+    $user,
   ])
   const createStack = useCreateStack()
   const updateStack = useUpdateStack()
@@ -45,6 +48,7 @@ const CreateStackForm: FC = ({}) => {
     } else {
       createStack.mutate({
         name: data.name,
+        userId: user?.userId,
       })
     }
 
@@ -61,23 +65,23 @@ const CreateStackForm: FC = ({}) => {
         {...register('name', {
           required: true,
         })}
-        className="ml-5  p-2 rounded-md block focus:outline-0"
+        className="ml-5 block rounded-md p-2 focus:outline-0"
       />
       {errors.name && (
-        <span className="text-sm text-left text-red-500 p-0">
+        <span className="p-0 text-left text-sm text-red-500">
           Заполните поле
         </span>
       )}
-      <div className="w-5/6 border-b border-gray-400 m-auto"></div>
-      <div className="flex justify-end items-center">
-        <div className="flex gap-3 my-4 mr-5">
+      <div className="m-auto w-5/6 border-b border-gray-400"></div>
+      <div className="flex items-center justify-end">
+        <div className="my-4 mr-5 flex gap-3">
           <button
             onClick={() => {
               setIsOpen(false)
               removeOldStack()
             }}
             className={
-              'py-1 px-2 border-gray-300 border rounded-md hover:bg-gray-100'
+              'rounded-md border border-gray-300 px-2 py-1 hover:bg-gray-100'
             }>
             Отмена
           </button>
@@ -88,7 +92,7 @@ const CreateStackForm: FC = ({}) => {
                 'Создать'
               : 'Сохранить'
             }
-            className="block py-1 px-2 border rounded-md cursor-pointer hover:bg-green-600/80 bg-green-500/80 text-white"
+            className="block cursor-pointer rounded-md border bg-green-500/80 px-2 py-1 text-white hover:bg-green-600/80"
           />
         </div>
       </div>

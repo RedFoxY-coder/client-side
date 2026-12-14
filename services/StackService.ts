@@ -4,6 +4,7 @@ import { queryOptions } from '@tanstack/react-query'
 
 type TCreateStack = {
   name: string
+  userId: number | undefined
 }
 type TUpdateStack = {
   name: string
@@ -15,8 +16,8 @@ export const stackService = {
     data: TCreateStack
   ) {
     return await NewAxios.post<IStack>(
-      'stack',
-      data
+      `stack/${data.userId}`,
+      {name: data.name}
     ).then((res) => {
       return res.data
     })

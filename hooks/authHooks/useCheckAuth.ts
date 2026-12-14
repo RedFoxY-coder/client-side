@@ -1,4 +1,4 @@
-import { $isAuthorized, $isLoading, checkAuthEvent } from "@/stores/userStore";
+import { $isAuthorized, $isLoading, $user, checkAuthEvent } from "@/stores/userStore";
 import { useUnit } from "effector-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
@@ -6,7 +6,7 @@ export function useCheckAuth() {
     const router = useRouter()
     const pathname = usePathname()
 
-    const [checkAuth, isAuthorized] = useUnit([checkAuthEvent, $isAuthorized])
+    const [checkAuth, isAuthorized, user] = useUnit([checkAuthEvent, $isAuthorized, $user])
 
      useEffect(() => {
         checkAuth()
@@ -15,11 +15,13 @@ export function useCheckAuth() {
      useEffect(() => {
         if(isAuthorized != null){
     if (isAuthorized && pathname == '/welcome') {
-      router.replace('/stacks/1')
+      const stackId = user?.firstStackId ? user.firstStackId : -1
+      console.log(stackId)
+      router.replace(`/stacks/${stackId}`)
     }
     if(!isAuthorized && pathname.startsWith('/stacks')) {
          router.replace('/welcome')
     }
 }
-  }, [isAuthorized])
+  }, [isAuthorized, user])
 }
